@@ -10,28 +10,19 @@
   <img alt="Node 20+" src="https://img.shields.io/badge/node-%E2%89%A520-438a68?style=flat-square">
 </p>
 
-<p align="center">
-  <strong>Ask for a task. Find the few local AI capabilities that fit—without sending your catalog to a cloud service.</strong>
-</p>
+**Which of your skills, prompts and MCP servers fit the task?** Task2Tool searches a local catalog without starting the tools or calling a model. Use `find` for a ranked list or `compose` for a set of complementary resources.
 
-<p align="center">
-  <a href="https://mockingbird777.github.io/task2tool/"><strong>Try the search lab</strong></a> ·
-  <a href="#60-second-demo">Run the CLI demo</a> ·
-  <a href="ROADMAP.md">Roadmap</a> ·
-  <a href="https://github.com/mockingbird777/task2tool/issues/new/choose">Suggest a resource format</a>
-</p>
-
-Task2Tool discovers `SKILL.md`, agents, prompts, MCP server configurations, and portable catalog JSON. A deterministic BM25-inspired ranker finds individual matches, while a coverage-aware composer selects a small set of complementary capabilities and shows exactly what each one adds.
-
-> Local-first means local: no account, hosted index, API key, telemetry, or runtime dependency.
+[**Try the search lab ↗**](https://mockingbird777.github.io/task2tool/) · [中文快速上手](README.zh-CN.md) · [Roadmap](https://github.com/mockingbird777/task2tool/issues/1)
 
 ## 60-second demo
 
-Node.js 20+ is the only requirement. This command downloads the current GitHub source and searches the realistic examples bundled with it:
+Use Node.js 20+, npm and Git. The first query searches the bundled examples for resources that can review a pull request.
 
 ```bash
-npx --yes github:mockingbird777/task2tool demo
+npx --yes github:mockingbird777/task2tool#v0.3.0 demo
 ```
+
+The sample searches **8 resources** and finds two matches. Change the query to `"write a blameless incident summary"` to put the Incident Brief prompt first.
 
 Abridged output:
 
@@ -51,10 +42,10 @@ Abridged output:
 | 2 | github | mcp-server | 5.403 |
 ```
 
-Try a different task—still with no files to prepare:
+Try the incident query with the same collection:
 
 ```bash
-npx --yes github:mockingbird777/task2tool demo "write a blameless incident summary"
+npx --yes github:mockingbird777/task2tool#v0.3.0 demo "write a blameless incident summary"
 ```
 
 ## The problem it solves
@@ -81,7 +72,7 @@ It is intentionally **not** an agent framework: Task2Tool finds candidates; your
 Point the CLI at your own agent-resource directory:
 
 ```bash
-npx --yes github:mockingbird777/task2tool find \
+npx --yes github:mockingbird777/task2tool#v0.3.0 find \
   "review a pull request for security and reliability bugs" \
   --root ./my-agent-library
 ```
@@ -89,14 +80,14 @@ npx --yes github:mockingbird777/task2tool find \
 Create a machine-readable inventory:
 
 ```bash
-npx --yes github:mockingbird777/task2tool index ./my-agent-library \
+npx --yes github:mockingbird777/task2tool#v0.3.0 index ./my-agent-library \
   --format json --output task2tool-index.json
 ```
 
 Compose a complementary set for a multi-part task:
 
 ```bash
-npx --yes github:mockingbird777/task2tool compose \
+npx --yes github:mockingbird777/task2tool#v0.3.0 compose \
   "review an API change for security and update release notes" \
   --root ./my-agent-library --limit 5
 ```
@@ -104,13 +95,13 @@ npx --yes github:mockingbird777/task2tool compose \
 Check catalog health:
 
 ```bash
-npx --yes github:mockingbird777/task2tool lint ./my-agent-library
+npx --yes github:mockingbird777/task2tool#v0.3.0 lint ./my-agent-library
 ```
 
 For frequent use:
 
 ```bash
-npm install --global github:mockingbird777/task2tool
+npm install --global github:mockingbird777/task2tool#v0.3.0
 task2tool find "summarize an incident timeline" --root ~/agents
 ```
 
